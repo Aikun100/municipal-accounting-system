@@ -1,0 +1,129 @@
+{{> head}}
+{{> navbar}}
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-2xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Generate Financial Report</h1>
+      <p class="text-gray-600 mt-2">Create customized financial reports</p>
+    </div>
+
+    <!-- Report Form -->
+    <div class="bg-white rounded-xl shadow-md p-6">
+      <form method="POST" action="/reports/generate" class="space-y-6">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="fas fa-chart-bar mr-2 text-blue-500"></i>Report Type
+          </label>
+          <select name="reportType" required 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+            <option value="financial">Financial Summary Report</option>
+            <option value="budget">Budget Utilization Report</option>
+            <option value="audit">Audit Trail Report</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="fas fa-calendar mr-2 text-blue-500"></i>Period Type
+          </label>
+          <select name="periodType" required 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+            <option value="monthly">Monthly</option>
+            <option value="quarterly">Quarterly</option>
+            <option value="yearly">Yearly</option>
+            <option value="custom">Custom Period</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-calendar-alt mr-2 text-blue-500"></i>Year
+            </label>
+            <select name="year" required 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+              {{#each years}}
+                <option value="{{this}}" {{#ifEquals this ../currentYear}}selected{{/ifEquals}}>{{this}}</option>
+              {{/each}}
+            </select>
+          </div>
+          
+          <div id="monthField">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              <i class="fas fa-calendar-day mr-2 text-blue-500"></i>Month
+            </label>
+            <select name="month" 
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+              {{#each months}}
+                <option value="{{value}}">{{name}}</option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+
+        <div id="quarterField" class="hidden">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="fas fa-calendar-week mr-2 text-blue-500"></i>Quarter
+          </label>
+          <select name="quarter" 
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+            {{#each quarters}}
+              <option value="{{value}}">{{name}}</option>
+            {{/each}}
+          </select>
+        </div>
+
+        <div id="customField" class="hidden">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            <i class="fas fa-pen mr-2 text-blue-500"></i>Custom Period Name
+          </label>
+          <input name="customName" type="text"
+                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"
+                 placeholder="e.g., First Semester 2024">
+        </div>
+        
+        <div class="flex space-x-4 pt-4">
+          <button type="submit" 
+                  class="flex-1 bg-gradient-to-r from-purple-600 to-pink-700 text-white py-3 px-4 rounded-lg hover:from-purple-700 hover:to-pink-800 transition font-semibold">
+            <i class="fas fa-file-export mr-2"></i>Generate Report
+          </button>
+          <a href="/reports" 
+             class="flex-1 bg-gray-500 text-white py-3 px-4 rounded-lg hover:bg-gray-600 transition font-semibold text-center">
+            <i class="fas fa-times mr-2"></i>Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const periodType = document.querySelector('select[name="periodType"]');
+      const monthField = document.getElementById('monthField');
+      const quarterField = document.getElementById('quarterField');
+      const customField = document.getElementById('customField');
+
+      function updateFields() {
+        const value = periodType.value;
+        
+        // Hide all fields first
+        monthField.classList.add('hidden');
+        quarterField.classList.add('hidden');
+        customField.classList.add('hidden');
+
+        // Show relevant fields
+        if (value === 'monthly') {
+          monthField.classList.remove('hidden');
+        } else if (value === 'quarterly') {
+          quarterField.classList.remove('hidden');
+        } else if (value === 'custom') {
+          customField.classList.remove('hidden');
+        }
+      }
+
+      periodType.addEventListener('change', updateFields);
+      updateFields(); // Initialize on page load
+    });
+  </script>
+{{> footer}}

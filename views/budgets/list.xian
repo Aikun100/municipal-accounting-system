@@ -1,0 +1,122 @@
+{{> head}}
+{{> navbar}}
+
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+  <!-- Header -->
+  <div class="flex justify-between items-center mb-6">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900 uppercase tracking-tight">Budget Allocations</h1>
+      <p class="text-sm text-gray-500">Fiscal Year 2024 - Municipality of Bongabong</p>
+    </div>
+    <a href="/budgets/add" class="btn-primary">
+      <i class="fas fa-plus mr-2"></i> New Allocation
+    </a>
+  </div>
+
+  <!-- Filters -->
+  <div class="bg-white border border-gray-200 rounded p-4 mb-6 shadow-sm">
+    <form method="GET" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+      <div>
+        <label class="form-label text-xs uppercase text-gray-500">Fund Source</label>
+        <select name="fundSource" class="form-input text-sm">
+          <option value="">All Funds</option>
+          <option value="General Fund">General Fund</option>
+          <option value="Trust Fund">Trust Fund</option>
+          <option value="Special Education Fund">SEF</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label text-xs uppercase text-gray-500">Department</label>
+        <select name="department" class="form-input text-sm">
+          <option value="">All Departments</option>
+          {{#each departments}}
+          <option value="{{this}}" {{#ifEquals this ../filters.department}}selected{{/ifEquals}}>{{this}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div>
+        <label class="form-label text-xs uppercase text-gray-500">Class</label>
+        <select name="expenseClass" class="form-input text-sm">
+          <option value="">All Classes</option>
+          <option value="PS">Personal Services</option>
+          <option value="MOOE">MOOE</option>
+          <option value="CO">Capital Outlay</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label text-xs uppercase text-gray-500">Status</label>
+        <select name="status" class="form-input text-sm">
+          <option value="">All Status</option>
+          <option value="active">Active</option>
+          <option value="inactive">Inactive</option>
+        </select>
+      </div>
+      <div>
+        <button type="submit" class="btn-secondary w-full text-sm">
+          Filter Records
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Budgets Table -->
+  <div class="table-container bg-white">
+    <table class="w-full premium-table">
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Fund / Class</th>
+          <th>Department</th>
+          <th class="text-right">Allocated</th>
+          <th class="text-right">Utilized</th>
+          <th class="text-right">Balance</th>
+          <th class="text-center">Status</th>
+          <th class="text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each budgets}}
+        <tr>
+          <td class="font-mono text-blue-700 font-medium text-sm">{{budgetCode}}</td>
+          <td>
+            <div class="text-sm font-medium text-gray-900">{{fundSource}}</div>
+            <div class="text-xs text-gray-500">{{expenseClass}}</div>
+          </td>
+          <td class="text-sm">{{department}}</td>
+          <td class="text-right font-mono text-sm">{{formatCurrency allocatedAmount}}</td>
+          <td class="text-right font-mono text-sm">{{formatCurrency utilizedAmount}}</td>
+          <td
+            class="text-right font-mono text-sm font-bold {{#if (gte balance 0)}}text-green-700{{else}}text-red-700{{/if}}">
+            {{formatCurrency balance}}
+          </td>
+          <td class="text-center">
+            <span
+              class="px-2 py-0.5 rounded text-xs font-medium uppercase border 
+              {{#ifEquals status 'active'}}bg-green-50 text-green-700 border-green-200{{else}}bg-gray-50 text-gray-600 border-gray-200{{/ifEquals}}">
+              {{status}}
+            </span>
+          </td>
+          <td class="text-right space-x-2">
+            <a href="/budgets/view/{{id}}" class="text-gray-500 hover:text-blue-700 transition-colors" title="View">
+              <i class="fas fa-folder-open"></i>
+            </a>
+            {{#ifEquals ../session.userRole "admin"}}
+            <a href="/budgets/edit/{{id}}" class="text-gray-500 hover:text-green-700 transition-colors" title="Edit">
+              <i class="fas fa-pencil-alt"></i>
+            </a>
+            {{/ifEquals}}
+          </td>
+        </tr>
+        {{else}}
+        <tr>
+          <td colspan="8" class="text-center py-12 text-gray-500">
+            <p class="text-sm">No budget records found matching your criteria.</p>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{{> footer}}

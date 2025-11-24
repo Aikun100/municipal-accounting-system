@@ -1,0 +1,220 @@
+{{> head}}
+{{> navbar}}
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-6xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+      <div class="flex justify-between items-center">
+        <div>
+          <h1 class="text-3xl font-bold text-gray-900">Vendor Details</h1>
+          <p class="text-gray-600 mt-2">{{vendor.companyName}} - {{vendor.vendorCode}}</p>
+        </div>
+        <button onclick="history.back()" class="bg-gradient-to-r from-gray-500 to-gray-600 text-white px-6 py-3 rounded-xl hover:from-gray-600 hover:to-gray-700 transition font-semibold shadow-lg">
+          <i class="fas fa-arrow-left mr-2"></i>Back
+        </button>
+      </div>
+    </div>
+
+    <!-- Vendor Information -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+        <!-- Basic Info -->
+        <div class="lg:col-span-2">
+          <h3 class="text-xl font-bold text-gray-900 mb-4">Vendor Information</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <div class="flex justify-between mb-3">
+                <span class="text-gray-600">Vendor Code:</span>
+                <span class="font-mono font-semibold">{{vendor.vendorCode}}</span>
+              </div>
+              <div class="flex justify-between mb-3">
+                <span class="text-gray-600">Company Name:</span>
+                <span class="font-semibold">{{vendor.companyName}}</span>
+              </div>
+              <div class="flex justify-between mb-3">
+                <span class="text-gray-600">Contact Person:</span>
+                <span class="font-semibold">{{vendor.contactPerson}}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-600">Category:</span>
+                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full capitalize">
+                  {{vendor.category}}
+                </span>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-3">
+                <span class="text-gray-600">Status:</span>
+                {{#if vendor.status}}
+                  {{#if (eq vendor.status "active")}}
+                  <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">
+                    {{vendor.status}}
+                  </span>
+                  {{else if (eq vendor.status "inactive")}}
+                  <span class="px-2 py-1 bg-gray-100 text-gray-800 text-xs font-semibold rounded-full">
+                    {{vendor.status}}
+                  </span>
+                  {{else}}
+                  <span class="px-2 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">
+                    {{vendor.status}}
+                  </span>
+                  {{/if}}
+                {{/if}}
+              </div>
+              {{#if vendor.contractStart}}
+              <div class="flex justify-between mb-3">
+                <span class="text-gray-600">Contract Start:</span>
+                <span class="font-semibold">{{formatDate vendor.contractStart}}</span>
+              </div>
+              {{/if}}
+              {{#if vendor.contractEnd}}
+              <div class="flex justify-between">
+                <span class="text-gray-600">Contract End:</span>
+                <span class="font-semibold">{{formatDate vendor.contractEnd}}</span>
+              </div>
+              {{/if}}
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact & Financial -->
+        <div>
+          <h3 class="text-xl font-bold text-gray-900 mb-4">Contact & Financial</h3>
+          <div class="space-y-3">
+            {{#if vendor.email}}
+            <div class="flex justify-between">
+              <span class="text-gray-600">Email:</span>
+              <span class="font-semibold text-sm">{{vendor.email}}</span>
+            </div>
+            {{/if}}
+            {{#if vendor.phone}}
+            <div class="flex justify-between">
+              <span class="text-gray-600">Phone:</span>
+              <span class="font-semibold">{{vendor.phone}}</span>
+            </div>
+            {{/if}}
+            {{#if vendor.taxId}}
+            <div class="flex justify-between">
+              <span class="text-gray-600">Tax ID:</span>
+              <span class="font-semibold">{{vendor.taxId}}</span>
+            </div>
+            {{/if}}
+            <div class="border-t pt-3">
+              <div class="flex justify-between">
+                <span class="text-gray-600">Total Paid:</span>
+                <span class="font-semibold text-green-600">{{formatCurrency totalPayments}}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-600">Pending Payments:</span>
+                <span class="font-semibold text-orange-600">{{formatCurrency pendingPayments}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bank Details -->
+      {{#if vendor.bankName}}
+      <div class="border-t pt-4">
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Bank Details</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <span class="text-gray-600">Bank Name:</span>
+            <span class="font-semibold ml-2">{{vendor.bankName}}</span>
+          </div>
+          <div>
+            <span class="text-gray-600">Account Number:</span>
+            <span class="font-semibold ml-2">{{vendor.bankAccount}}</span>
+          </div>
+        </div>
+      </div>
+      {{/if}}
+
+      <!-- Address -->
+      {{#if vendor.address}}
+      <div class="border-t pt-4">
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Address</h3>
+        <p class="text-gray-600">{{vendor.address}}</p>
+      </div>
+      {{/if}}
+    </div>
+
+    <!-- Payment History -->
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-200">
+        <h2 class="text-xl font-bold text-gray-800">Payment History</h2>
+      </div>
+      <div class="p-6">
+        {{#if vendor.payments.length}}
+          <div class="space-y-3">
+            {{#each vendor.payments}}
+              <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition">
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <p class="font-semibold text-gray-900 text-sm">{{this.paymentCode}}</p>
+                    {{#if this.status}}
+                      {{#if (eq this.status "paid")}}
+                      <span class="px-2 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full">
+                        {{this.status}}
+                      </span>
+                      {{else if (eq this.status "scheduled")}}
+                      <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full">
+                        {{this.status}}
+                      </span>
+                      {{else if (eq this.status "pending")}}
+                      <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs font-semibold rounded-full">
+                        {{this.status}}
+                      </span>
+                      {{else}}
+                      <span class="px-2 py-1 bg-red-100 text-red-800 text-xs font-semibold rounded-full">
+                        {{this.status}}
+                      </span>
+                      {{/if}}
+                    {{/if}}
+                  </div>
+                  <p class="text-sm text-gray-600">{{this.description}}</p>
+                  <div class="flex items-center text-xs text-gray-500 mt-1">
+                    <span>Due: {{formatDate this.dueDate}}</span>
+                    {{#if this.paymentDate}}
+                    <span class="mx-2">•</span>
+                    <span>Paid: {{formatDate this.paymentDate}}</span>
+                    {{/if}}
+                    <span class="mx-2">•</span>
+                    <span>{{this.budget.department}}</span>
+                  </div>
+                </div>
+                <div class="text-right ml-4">
+                  <p class="font-bold text-red-600">
+                    {{formatCurrency this.amount}}
+                  </p>
+                </div>
+              </div>
+            {{/each}}
+          </div>
+        {{else}}
+          <div class="text-center py-8">
+            <i class="fas fa-credit-card text-gray-300 text-4xl mb-3"></i>
+            <p class="text-gray-500">No payments recorded for this vendor</p>
+          </div>
+        {{/if}}
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex space-x-4 mt-6">
+      <a href="/vendors" class="bg-gradient-to-r from-gray-500 to-gray-600 text-white py-2 px-4 rounded-xl hover:from-gray-600 hover:to-gray-700 transition font-semibold shadow-lg">
+        <i class="fas fa-arrow-left mr-2"></i>Back to Vendors
+      </a>
+      {{#if session.userRole}}
+        {{#if (or (eq session.userRole "admin") (eq session.userRole "accountant"))}}
+        <a href="/vendors/edit/{{vendor.id}}" class="bg-gradient-to-r from-indigo-600 to-purple-700 text-white py-2 px-4 rounded-xl hover:from-indigo-700 hover:to-purple-800 transition font-semibold shadow-lg">
+          <i class="fas fa-edit mr-2"></i>Edit Vendor
+        </a>
+        <a href="/payments/add" class="bg-gradient-to-r from-green-600 to-green-700 text-white py-2 px-4 rounded-xl hover:from-green-700 hover:to-green-800 transition font-semibold shadow-lg">
+          <i class="fas fa-plus mr-2"></i>Schedule Payment
+        </a>
+        {{/if}}
+      {{/if}}
+    </div>
+  </div>
+{{> footer}}

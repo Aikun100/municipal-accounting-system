@@ -1,0 +1,80 @@
+{{> head}}
+{{> navbar}}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Chart of Accounts</h1>
+            <p class="text-gray-500 mt-1">Manage your financial accounts structure</p>
+        </div>
+        <a href="/accounts/add" class="btn-primary flex items-center gap-2">
+            <i class="fas fa-plus"></i> New Account
+        </a>
+    </div>
+
+    <div class="table-container bg-white">
+        <table class="w-full premium-table">
+            <thead>
+                <tr>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each accounts}}
+                <tr>
+                    <td class="font-mono text-blue-600 font-medium">{{code}}</td>
+                    <td class="font-medium">{{name}}</td>
+                    <td>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium 
+              {{#ifEquals type 'Asset'}}bg-emerald-100 text-emerald-700{{/ifEquals}}
+              {{#ifEquals type 'Liability'}}bg-orange-100 text-orange-700{{/ifEquals}}
+              {{#ifEquals type 'Equity'}}bg-purple-100 text-purple-700{{/ifEquals}}
+              {{#ifEquals type 'Revenue'}}bg-blue-100 text-blue-700{{/ifEquals}}
+              {{#ifEquals type 'Expense'}}bg-red-100 text-red-700{{/ifEquals}}">
+                            {{type}}
+                        </span>
+                    </td>
+                    <td class="font-mono">{{formatCurrency balance}}</td>
+                    <td>
+                        {{#if isActive}}
+                        <span class="text-emerald-600 text-sm flex items-center gap-1"><i
+                                class="fas fa-check-circle"></i> Active</span>
+                        {{else}}
+                        <span class="text-gray-400 text-sm flex items-center gap-1"><i class="fas fa-times-circle"></i>
+                            Inactive</span>
+                        {{/if}}
+                    </td>
+                    <td class="text-right space-x-2">
+                        <a href="/accounts/edit/{{id}}" class="text-blue-600 hover:text-blue-800 transition-colors"
+                            title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="/accounts/delete/{{id}}" class="text-red-400 hover:text-red-600 transition-colors"
+                            onclick="return confirm('Are you sure?')" title="Delete">
+                            <i class="fas fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="6" class="text-center py-12 text-gray-500">
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
+                                <i class="fas fa-folder-open text-gray-400 text-xl"></i>
+                            </div>
+                            <p>No accounts found. Create one to get started.</p>
+                        </div>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{{> footer}}

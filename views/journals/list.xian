@@ -1,0 +1,73 @@
+{{> head}}
+{{> navbar}}
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Journal Entries</h1>
+            <p class="text-gray-500 mt-1">Record and manage financial transactions</p>
+        </div>
+        <a href="/journals/add" class="btn-primary flex items-center gap-2">
+            <i class="fas fa-plus"></i> New Entry
+        </a>
+    </div>
+
+    <div class="table-container bg-white">
+        <table class="w-full premium-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Reference</th>
+                    <th>Description</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each journals}}
+                <tr>
+                    <td class="font-mono text-gray-600">{{formatDate date}}</td>
+                    <td class="font-medium text-blue-600">{{reference}}</td>
+                    <td>{{description}}</td>
+                    <td class="font-mono font-bold">{{formatCurrency total_amount}}</td>
+                    <td>
+                        <span
+                            class="px-3 py-1 rounded-full text-xs font-medium 
+              {{#ifEquals status 'Posted'}}bg-emerald-100 text-emerald-700{{else}}bg-gray-100 text-gray-600{{/ifEquals}}">
+                            {{status}}
+                        </span>
+                    </td>
+                    <td class="text-right space-x-2">
+                        <a href="/journals/view/{{id}}" class="text-blue-600 hover:text-blue-800 transition-colors"
+                            title="View Details">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        {{#ifEquals status 'Draft'}}
+                        <a href="/journals/post/{{id}}"
+                            class="text-emerald-600 hover:text-emerald-800 transition-colors"
+                            onclick="return confirm('Are you sure you want to post this entry? This cannot be undone.')"
+                            title="Post Entry">
+                            <i class="fas fa-check-double"></i>
+                        </a>
+                        {{/ifEquals}}
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="6" class="text-center py-12 text-gray-500">
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-gray-100 flex items-center justify-center">
+                                <i class="fas fa-book text-gray-400 text-xl"></i>
+                            </div>
+                            <p>No journal entries found.</p>
+                        </div>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{{> footer}}

@@ -1,0 +1,68 @@
+{{> head}}
+{{> navbar}}
+
+<div class="max-w-2xl mx-auto px-4 py-12">
+    <div class="glass-card rounded p-8">
+        <div class="flex items-center gap-4 mb-8 border-b border-gray-200 pb-4">
+            <a href="/users"
+                class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Add New User</h1>
+                <p class="text-sm text-gray-500">Create a new account for system access.</p>
+            </div>
+        </div>
+
+        <form action="/users/add" method="POST" class="space-y-6">
+            <div>
+                <label class="form-label">Full Name <span class="text-red-500">*</span></label>
+                <input type="text" name="name" class="form-input" required>
+            </div>
+
+            <div>
+                <label class="form-label">Email Address <span class="text-red-500">*</span></label>
+                <input type="email" name="email" class="form-input" required>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="form-label">Role <span class="text-red-500">*</span></label>
+                    <select name="role" class="form-input" required>
+                        <option value="clerk">Clerk</option>
+                        <option value="accountant">Accountant</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Department</label>
+                    <select name="department" class="form-input">
+                        <option value="">Select Department</option>
+                        <option value="Mayor's Office">Mayor's Office</option>
+                        <option value="Accounting">Accounting Office</option>
+                        <option value="Treasury">Treasury Office</option>
+                        <option value="Engineering">Engineering Office</option>
+                        <option value="Health">Municipal Health Office</option>
+                        <option value="Social Welfare">Social Welfare (MSWDO)</option>
+                        <option value="Agriculture">Agriculture Office</option>
+                        <option value="Assessor">Assessor's Office</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label">Password <span class="text-red-500">*</span></label>
+                <input type="password" name="password" class="form-input" required>
+            </div>
+
+            <div class="pt-6 border-t border-gray-200 flex justify-end gap-3">
+                <a href="/users" class="btn-secondary">Cancel</a>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-save mr-2"></i> Create User
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{{> footer}}

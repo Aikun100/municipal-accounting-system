@@ -1,0 +1,47 @@
+{
+  "name": "municipal-accounting-system",
+  "version": "1.0.0",
+  "description": "Municipal Accounting Office System for Bongabong - Built with XianFire Framework",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "xian-start": "node index.js",
+    "xian": "nodemon index.js",
+    "xian-dev": "node index.js",
+    "xianca": "NODE_ENV=production node index.js",
+    "migrate": "node migrate.js",
+    "create:model": "node create.js model",
+    "create:controller": "node create.js controller",
+    "seed": "node seed.js",
+    "seed:users": "node seeds/userSeed.js",
+    "seed:admin": "node seeds/adminSeed.js"
+  },
+  "keywords": [
+    "municipal",
+    "accounting",
+    "finance",
+    "budget",
+    "bongabong",
+    "xianfire",
+    "express",
+    "financial-management"
+  ],
+  "author": "Municipality of Bongabong - Christian I. Cabrera",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "inquirer": "^9.2.15",
+    "bcrypt": "^5.1.0",
+    "express-session": "^1.17.3",
+    "connect-flash": "^0.1.1",
+    "hbs": "^4.2.0",
+    "mysql2": "^3.9.2",
+    "sequelize": "^6.37.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

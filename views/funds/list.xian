@@ -1,0 +1,91 @@
+{{> head}}
+{{> navbar}}
+
+<div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-3xl font-display font-bold text-gray-900">Fund Management</h1>
+            <p class="text-gray-600 mt-2">Track and manage municipal funds by type and fiscal year</p>
+        </div>
+        <a href="/funds/add" class="btn-primary">
+            <i class="fas fa-plus mr-2"></i> Create New Fund
+        </a>
+    </div>
+
+    <div class="glass-card rounded-xl p-6 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div class="text-center">
+                <p class="text-sm font-semibold text-gray-600 uppercase">Total Funds</p>
+                <p class="text-3xl font-bold text-teal-700 mt-2">{{funds.length}}</p>
+            </div>
+            <div class="text-center">
+                <p class="text-sm font-semibold text-gray-600 uppercase">Total Revenue</p>
+                <p class="text-2xl font-bold text-blue-700 mt-2">₱0.00</p>
+            </div>
+            <div class="text-center">
+                <p class="text-sm font-semibold text-gray-600 uppercase">Total Expenditure</p>
+                <p class="text-2xl font-bold text-rose-700 mt-2">₱0.00</p>
+            </div>
+            <div class="text-center">
+                <p class="text-sm font-semibold text-gray-600 uppercase">Net Balance</p>
+                <p class="text-2xl font-bold text-emerald-700 mt-2">₱0.00</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-container bg-white">
+        <table class="w-full premium-table">
+            <thead>
+                <tr>
+                    <th>Fund Code</th>
+                    <th>Fund Name</th>
+                    <th>Type</th>
+                    <th>Fiscal Year</th>
+                    <th class="text-center">Status</th>
+                    <th class="text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#each funds}}
+                <tr class="hover:bg-teal-50/30 transition-colors">
+                    <td class="font-mono font-bold text-teal-700">{{fundCode}}</td>
+                    <td class="font-semibold text-gray-900">{{fundName}}</td>
+                    <td><span
+                            class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">{{fundType}}</span>
+                    </td>
+                    <td class="font-medium text-gray-700">{{fiscalYear}}</td>
+                    <td class="text-center">
+                        {{#if isActive}}
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700">
+                            <i class="fas fa-check-circle mr-1"></i> Active
+                        </span>
+                        {{else}}
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600">
+                            <i class="fas fa-times-circle mr-1"></i> Inactive
+                        </span>
+                        {{/if}}
+                    </td>
+                    <td class="text-right space-x-2">
+                        <a href="/funds/edit/{{id}}" class="text-blue-600 hover:text-blue-800" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                    </td>
+                </tr>
+                {{else}}
+                <tr>
+                    <td colspan="6" class="text-center py-12 text-gray-500">
+                        <div class="flex flex-col items-center gap-3">
+                            <i class="fas fa-layer-group text-gray-400 text-4xl"></i>
+                            <p class="font-medium">No funds found</p>
+                            <a href="/funds/add" class="text-teal-600 hover:text-teal-700 font-semibold">Create your
+                                first fund</a>
+                        </div>
+                    </td>
+                </tr>
+                {{/each}}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{{> footer}}

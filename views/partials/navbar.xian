@@ -1,0 +1,170 @@
+<nav
+  class="bg-gradient-to-r from-teal-600 via-teal-700 to-blue-700 shadow-lg sticky top-0 z-50 border-b-4 border-teal-400">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer" onclick="window.location.href='/dashboard'">
+        <div
+          class="w-10 h-10 rounded-lg bg-white/90 backdrop-blur-sm flex items-center justify-center ring-2 ring-white/30 p-1">
+          <img src="/assets/518385955_1123089663184731_8600106077361015599_n-removebg-preview.png" alt="Municipal Logo"
+            class="w-full h-full object-contain">
+        </div>
+        <div class="flex flex-col">
+          <span class="text-white font-bold text-sm tracking-wide">Municipality of Bongabong</span>
+          <span class="text-teal-100 text-xs font-medium tracking-wider">Accounting Office</span>
+        </div>
+      </div>
+
+      <div class="hidden md:flex items-center space-x-1">
+        <!-- Finance -->
+        <div class="relative group">
+          <button
+            class="text-white hover:bg-white/10 px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+            <i class="fas fa-coins"></i> Finance <i class="fas fa-chevron-down text-xs"></i>
+          </button>
+          <div
+            class="absolute left-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
+            <a href="/budgets"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-wallet w-5"></i><span class="font-medium">Budgets</span>
+            </a>
+            <a href="/transactions"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-exchange-alt w-5"></i><span class="font-medium">Transactions</span>
+            </a>
+            <a href="/journals"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-book w-5"></i><span class="font-medium">Journal Entries</span>
+            </a>
+            <a href="/accounts"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-list w-5"></i><span class="font-medium">Chart of Accounts</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cash -->
+        <div class="relative group">
+          <button
+            class="text-white hover:bg-white/10 px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+            <i class="fas fa-money-bill-wave"></i> Cash <i class="fas fa-chevron-down text-xs"></i>
+          </button>
+          <div
+            class="absolute left-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
+            <a href="/cash/receipts"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-receipt w-5"></i><span class="font-medium">Cash Receipts (OR)</span>
+            </a>
+            <a href="/cash/disbursements"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-file-invoice-dollar w-5"></i><span class="font-medium">Disbursements (DV)</span>
+            </a>
+            <a href="/cash/bank-accounts"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-university w-5"></i><span class="font-medium">Bank Accounts</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Operations -->
+        <div class="relative group">
+          <button
+            class="text-white hover:bg-white/10 px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+            <i class="fas fa-cogs"></i> Operations <i class="fas fa-chevron-down text-xs"></i>
+          </button>
+          <div
+            class="absolute left-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
+            <a href="/vendors"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-truck w-5"></i><span class="font-medium">Vendors</span>
+            </a>
+            <a href="/payments"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-credit-card w-5"></i><span class="font-medium">Payments</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/reports"
+          class="text-white hover:bg-white/10 px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+          <i class="fas fa-chart-bar"></i> Reports
+        </a>
+
+        <a href="/analytics"
+          class="text-white hover:bg-white/10 px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+          <i class="fas fa-chart-line"></i> Analytics
+        </a>
+
+        <!-- Admin -->
+        <div class="relative group">
+          <button
+            class="text-white hover:bg-white/10 px-4 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2">
+            <i class="fas fa-shield-alt"></i> Admin <i class="fas fa-chevron-down text-xs"></i>
+          </button>
+          <div
+            class="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
+            <a href="/users"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-users w-5"></i><span class="font-medium">User Management</span>
+            </a>
+            <a href="/funds"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-layer-group w-5"></i><span class="font-medium">Fund Management</span>
+            </a>
+            <a href="/audit/logs"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-history w-5"></i><span class="font-medium">Audit Trail</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="relative group">
+          <button class="flex items-center gap-3 text-white hover:bg-white/10 px-3 py-2 rounded-lg transition-all">
+            <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center ring-2 ring-white/30">
+              <i class="fas fa-user text-sm"></i>
+            </div>
+            <div class="hidden md:block text-left">
+              <div class="text-sm font-semibold">{{session.userName}}</div>
+              <div class="text-xs text-teal-100 capitalize">{{session.userRole}}</div>
+            </div>
+            <i class="fas fa-chevron-down text-xs hidden md:block"></i>
+          </button>
+          <div
+            class="absolute right-0 mt-2 w-56 bg-white rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 overflow-hidden">
+            <div class="px-4 py-3 border-b border-gray-100">
+              <div class="text-sm font-semibold text-gray-900">{{session.userName}}</div>
+              <div class="text-xs text-gray-500 capitalize">{{session.userRole}}</div>
+            </div>
+            <a href="/profile"
+              class="block px-4 py-3 text-sm text-gray-700 hover:bg-gradient-to-r hover:from-teal-50 hover:to-blue-50 hover:text-teal-700 transition-all flex items-center gap-3">
+              <i class="fas fa-user-circle w-5"></i><span class="font-medium">Profile</span>
+            </a>
+            <a href="/logout"
+              class="block px-4 py-3 text-sm text-red-600 hover:bg-red-50 transition-all flex items-center gap-3">
+              <i class="fas fa-sign-out-alt w-5"></i><span class="font-medium">Sign Out</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {{#if success_msg}}
+  <div class="fixed top-20 right-4 z-50 animate-slide-up">
+    <div class="bg-emerald-500 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 max-w-md">
+      <i class="fas fa-check-circle text-2xl"></i>
+      <span class="font-medium">{{success_msg}}</span>
+    </div>
+  </div>
+  {{/if}}
+
+  {{#if error_msg}}
+  <div class="fixed top-20 right-4 z-50 animate-slide-up">
+    <div class="bg-red-500 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 max-w-md">
+      <i class="fas fa-exclamation-circle text-2xl"></i>
+      <span class="font-medium">{{error_msg}}</span>
+    </div>
+  </div>
+  {{/if}}
+</nav>

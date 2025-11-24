@@ -1,0 +1,53 @@
+{{> head}}
+{{> navbar}}
+
+<div class="max-w-2xl mx-auto px-4 py-12">
+    <div class="glass-card rounded-2xl p-8">
+        <div class="flex items-center gap-4 mb-8">
+            <a href="/accounts"
+                class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <h1 class="text-2xl font-bold text-gray-900">Edit Account</h1>
+        </div>
+
+        <form action="/accounts/edit/{{account.id}}" method="POST" class="space-y-6">
+            <div class="grid grid-cols-2 gap-6">
+                <div>
+                    <label class="form-label">Account Code</label>
+                    <input type="text" name="code" class="form-input" value="{{account.code}}" required>
+                </div>
+                <div>
+                    <label class="form-label">Account Type</label>
+                    <select name="type" class="form-input" required>
+                        <option value="Asset" {{#ifEquals account.type 'Asset' }}selected{{/ifEquals}}>Asset</option>
+                        <option value="Liability" {{#ifEquals account.type 'Liability' }}selected{{/ifEquals}}>Liability
+                        </option>
+                        <option value="Equity" {{#ifEquals account.type 'Equity' }}selected{{/ifEquals}}>Equity</option>
+                        <option value="Revenue" {{#ifEquals account.type 'Revenue' }}selected{{/ifEquals}}>Revenue
+                        </option>
+                        <option value="Expense" {{#ifEquals account.type 'Expense' }}selected{{/ifEquals}}>Expense
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label">Account Name</label>
+                <input type="text" name="name" class="form-input" value="{{account.name}}" required>
+            </div>
+
+            <div>
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-input h-24 resize-none">{{account.description}}</textarea>
+            </div>
+
+            <div class="pt-4 flex justify-end gap-3">
+                <a href="/accounts" class="btn-secondary">Cancel</a>
+                <button type="submit" class="btn-primary">Update Account</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{{> footer}}

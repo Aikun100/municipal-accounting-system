@@ -1,0 +1,56 @@
+{{> head}}
+{{> navbar}}
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Financial Reports</h1>
+      <p class="text-gray-600 mt-2">Detailed financial analysis and reporting</p>
+    </div>
+
+    <!-- Report Filters -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h3 class="text-lg font-semibold text-gray-900 mb-4">Generate Report</h3>
+      <form method="GET" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Report Period</label>
+          <select name="period" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+            <option value="monthly">Monthly Report</option>
+            <option value="quarterly">Quarterly Report</option>
+            <option value="annual" selected>Annual Report</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Year</label>
+          <select name="year" class="w-full border border-gray-300 rounded-lg px-3 py-2">
+            {{#each (range 2020 2025)}}
+            <option value="{{this}}" {{#ifEquals this ../year}}selected{{/ifEquals}}>{{this}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="flex items-end">
+          <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition font-medium">
+            <i class="fas fa-download mr-2"></i>Generate Report
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Report Content -->
+    <div class="bg-white rounded-xl shadow-md p-6">
+      <div class="text-center py-12">
+        <i class="fas fa-chart-bar text-gray-300 text-5xl mb-4"></i>
+        <h3 class="text-lg font-medium text-gray-900 mb-2">Financial Reports</h3>
+        <p class="text-gray-500 mb-4">Select report parameters above to generate detailed financial analysis</p>
+        <div class="flex justify-center space-x-4">
+          <button class="bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition font-medium">
+            <i class="fas fa-file-pdf mr-2"></i>Export PDF
+          </button>
+          <button class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition font-medium">
+            <i class="fas fa-file-excel mr-2"></i>Export Excel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+{{> footer}}

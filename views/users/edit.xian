@@ -1,0 +1,90 @@
+{{> head}}
+{{> navbar}}
+
+<div class="max-w-2xl mx-auto px-4 py-12">
+    <div class="glass-card rounded p-8">
+        <div class="flex items-center gap-4 mb-8 border-b border-gray-200 pb-4">
+            <a href="/users"
+                class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors">
+                <i class="fas fa-arrow-left"></i>
+            </a>
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Edit User</h1>
+                <p class="text-sm text-gray-500">Update account details for {{userToEdit.name}}.</p>
+            </div>
+        </div>
+
+        <form action="/users/edit/{{userToEdit.id}}" method="POST" class="space-y-6">
+            <div>
+                <label class="form-label">Full Name <span class="text-red-500">*</span></label>
+                <input type="text" name="name" class="form-input" value="{{userToEdit.name}}" required>
+            </div>
+
+            <div>
+                <label class="form-label">Email Address <span class="text-red-500">*</span></label>
+                <input type="email" name="email" class="form-input" value="{{userToEdit.email}}" required>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="form-label">Role <span class="text-red-500">*</span></label>
+                    <select name="role" class="form-input" required>
+                        <option value="clerk" {{#ifEquals userToEdit.role 'clerk' }}selected{{/ifEquals}}>Clerk</option>
+                        <option value="accountant" {{#ifEquals userToEdit.role 'accountant' }}selected{{/ifEquals}}>
+                            Accountant</option>
+                        <option value="admin" {{#ifEquals userToEdit.role 'admin' }}selected{{/ifEquals}}>Administrator
+                        </option>
+                    </select>
+                </div>
+                <div>
+                    <label class="form-label">Department</label>
+                    <select name="department" class="form-input">
+                        <option value="">Select Department</option>
+                        {{#each departments}}
+                        <!-- Assuming departments are passed globally or I can hardcode for now -->
+                        {{/each}}
+                        <option value="Mayor's Office" {{#ifEquals userToEdit.department "Mayor's Office"
+                            }}selected{{/ifEquals}}>Mayor's Office</option>
+                        <option value="Accounting" {{#ifEquals userToEdit.department "Accounting"
+                            }}selected{{/ifEquals}}>Accounting Office</option>
+                        <option value="Treasury" {{#ifEquals userToEdit.department "Treasury" }}selected{{/ifEquals}}>
+                            Treasury Office</option>
+                        <option value="Engineering" {{#ifEquals userToEdit.department "Engineering"
+                            }}selected{{/ifEquals}}>Engineering Office</option>
+                        <option value="Health" {{#ifEquals userToEdit.department "Health" }}selected{{/ifEquals}}>
+                            Municipal Health Office</option>
+                        <option value="Social Welfare" {{#ifEquals userToEdit.department "Social Welfare"
+                            }}selected{{/ifEquals}}>Social Welfare (MSWDO)</option>
+                        <option value="Agriculture" {{#ifEquals userToEdit.department "Agriculture"
+                            }}selected{{/ifEquals}}>Agriculture Office</option>
+                        <option value="Assessor" {{#ifEquals userToEdit.department "Assessor" }}selected{{/ifEquals}}>
+                            Assessor's Office</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label">New Password (leave blank to keep current)</label>
+                <input type="password" name="password" class="form-input">
+            </div>
+
+            <div class="flex items-center">
+                <input type="checkbox" name="isActive" id="isActive"
+                    class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" {{#if
+                    userToEdit.isActive}}checked{{/if}}>
+                <label for="isActive" class="ml-2 block text-sm text-gray-900">
+                    Active Account
+                </label>
+            </div>
+
+            <div class="pt-6 border-t border-gray-200 flex justify-end gap-3">
+                <a href="/users" class="btn-secondary">Cancel</a>
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-save mr-2"></i> Update User
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{{> footer}}

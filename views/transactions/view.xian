@@ -1,0 +1,96 @@
+{{> head}}
+{{> navbar}}
+<body class="bg-gray-50 min-h-screen">
+  <div class="max-w-2xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-gray-900">Transaction Details</h1>
+      <p class="text-gray-600 mt-2">{{transaction.transactionCode}}</p>
+    </div>
+
+    <!-- Transaction Information -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-4">Transaction Details</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Transaction Code:</span>
+              <span class="font-mono font-medium">{{transaction.transactionCode}}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Date:</span>
+              <span class="font-medium">{{formatDate transaction.date}}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Type:</span>
+              <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full {{typeBadge transaction.type}}">
+                {{transaction.type}}
+              </span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Status:</span>
+              <span class="px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full {{statusBadge transaction.status}}">
+                {{transaction.status}}
+              </span>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-4">Financial Details</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between">
+              <span class="text-gray-600">Amount:</span>
+              <span class="font-semibold text-xl {{#ifEquals transaction.type 'revenue'}}text-green-600{{else}}text-red-600{{/ifEquals}}">
+                {{formatCurrency transaction.amount}}
+              </span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Department:</span>
+              <span class="font-medium">{{transaction.budget.department}}</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-gray-600">Budget Code:</span>
+              <span class="font-medium">{{transaction.budget.budgetCode}}</span>
+            </div>
+            {{#if transaction.referenceNumber}}
+            <div class="flex justify-between">
+              <span class="text-gray-600">Reference No:</span>
+              <span class="font-medium">{{transaction.referenceNumber}}</span>
+            </div>
+            {{/if}}
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Description</h3>
+        <p class="text-gray-600">{{transaction.description}}</p>
+      </div>
+
+      {{#if transaction.payee}}
+      <div>
+        <h3 class="text-lg font-semibold text-gray-900 mb-2">Payee/Payer</h3>
+        <p class="text-gray-600">{{transaction.payee}}</p>
+      </div>
+      {{/if}}
+    </div>
+
+    <div class="flex space-x-4">
+      <a href="/transactions" class="bg-gray-500 text-white py-2 px-4 rounded-lg hover:bg-gray-600 transition font-medium">
+        <i class="fas fa-arrow-left mr-2"></i>Back to Transactions
+      </a>
+      {{#ifEquals transaction.status "pending"}}
+        {{#ifEquals session.userRole "admin" "accountant"}}
+        <a href="/transactions/approve/{{transaction.id}}" class="bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition font-medium" onclick="return confirm('Approve this transaction?')">
+          <i class="fas fa-check mr-2"></i>Approve
+        </a>
+        <a href="/transactions/reject/{{transaction.id}}" class="bg-red-600 text-white py-2 px-4 rounded-lg hover:bg-red-700 transition font-medium" onclick="return confirm('Reject this transaction?')">
+          <i class="fas fa-times mr-2"></i>Reject
+        </a>
+        {{/ifEquals}}
+      {{/ifEquals}}
+    </div>
+  </div>
+{{> footer}}

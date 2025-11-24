@@ -1,0 +1,84 @@
+{{> head}}
+{{> navbar}}
+
+<div class="max-w-4xl mx-auto px-4 py-12">
+    <div class="glass-card rounded-2xl p-8">
+        <div class="flex justify-between items-start mb-8">
+            <div class="flex items-center gap-4">
+                <a href="/journals"
+                    class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-gray-500 hover:bg-gray-200 transition-colors">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">Journal Entry #{{journal.id}}</h1>
+                    <p class="text-gray-500 text-sm">Created on {{formatDate journal.createdAt}}</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span
+                    class="px-3 py-1 rounded-full text-sm font-medium 
+          {{#ifEquals journal.status 'Posted'}}bg-emerald-100 text-emerald-700{{else}}bg-gray-100 text-gray-600{{/ifEquals}}">
+                    {{journal.status}}
+                </span>
+                {{#ifEquals journal.status 'Draft'}}
+                <a href="/journals/post/{{journal.id}}" class="btn-primary text-sm py-2 px-4"
+                    onclick="return confirm('Post this entry?')">
+                    Post Entry
+                </a>
+                {{/ifEquals}}
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-6 mb-8 p-6 bg-gray-50 rounded-xl border border-gray-100">
+            <div>
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Date</span>
+                <p class="font-medium text-gray-900 mt-1">{{formatDate journal.date}}</p>
+            </div>
+            <div>
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Reference</span>
+                <p class="font-medium text-blue-600 mt-1">{{journal.reference}}</p>
+            </div>
+            <div>
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-wider">Description</span>
+                <p class="font-medium text-gray-900 mt-1">{{journal.description}}</p>
+            </div>
+        </div>
+
+        <div class="table-container bg-white">
+            <table class="w-full premium-table">
+                <thead>
+                    <tr>
+                        <th>Account Code</th>
+                        <th>Account Name</th>
+                        <th class="text-right">Debit</th>
+                        <th class="text-right">Credit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {{#each journal.JournalItems}}
+                    <tr>
+                        <td class="font-mono text-gray-600">{{Account.code}}</td>
+                        <td class="font-medium">{{Account.name}}</td>
+                        <td class="text-right font-mono text-gray-800">
+                            {{#if (gt debit 0)}}{{formatCurrency debit}}{{/if}}
+                        </td>
+                        <td class="text-right font-mono text-gray-800">
+                            {{#if (gt credit 0)}}{{formatCurrency credit}}{{/if}}
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+                <tfoot class="bg-gray-50 font-bold">
+                    <tr>
+                        <td colspan="2" class="text-right px-6 py-4">Totals:</td>
+                        <td class="text-right px-6 py-4 font-mono">{{formatCurrency journal.total_amount}}</td>
+                        <td class="text-right px-6 py-4 font-mono">{{formatCurrency journal.total_amount}}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </div>
+</div>
+
+{{> footer}}
